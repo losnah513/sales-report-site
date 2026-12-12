@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "판매일보",
+  "short_name": "판매일보",
+  "description": "트레이더스 부천점 판매·배송·월별 실적 관리",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdfdfd",
+  "theme_color": "#a50034",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png?v=wrap-arrow",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png?v=wrap-arrow",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png?v=wrap-arrow",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/manifest.webmanifest",
+      "id": "https://sales-report-losnah513.losnah513.chatgpt.site/"
+    }
+  ]
+}
