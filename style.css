@@ -2898,11 +2898,7 @@ button.promo-quote-benefit-card:hover,button.promo-quote-benefit-card:focus-visi
 button.promo-quote-benefit-card:disabled{opacity:.6;cursor:default}
 .promo-quote-benefit-card.price-edit h4{background:#eaf2ff;color:#2457a6}
 .promo-quote-benefit-card.extra p{font-size:11px;color:#61738d;margin:8px 0}
-.promo-adjustment-products{display:grid;gap:12px}
-.promo-adjustment-products label{display:grid;gap:6px;padding:12px;border:1px solid #d4e0f3;border-radius:10px;background:#f6f9ff;min-width:0}
-.promo-adjustment-products b{overflow-wrap:anywhere}.promo-adjustment-products small{font-size:.875rem;color:#607593}
-.promo-adjustment-products input{width:100%;text-align:right}
-.promo-adjustment-dialog [data-status]{color:#b32935;min-height:1.5em}
+
 .promo-quote-payment{flex-shrink:0;margin:0 0 12px;padding:12px;border:1px solid #d4e0f3;border-radius:10px;background:#fff}
 .promo-quote-payment h3{font-size:13px;margin:0 0 8px}.promo-quote-payment>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .promo-quote-payment .btn{width:100%;min-height:42px}
@@ -9216,3 +9212,57 @@ html[data-device-mode="mobile"] #app .promo-quote-sheet-tab>[data-quote-tab]{pad
  html[data-device-mode="mobile"] #app .promo-cart-toolbar-actions>.btn,
  html[data-device-mode="mobile"] #app .promo-quote-sheet-tab>[data-quote-tab]{padding-inline:6px;font-size:11px}
 }
+
+/* Common dialog chrome. Leave scroll containers, drawers and loading UI independent. */
+:is(dialog,[role=dialog]):has(.dialog-heading,.dialog-dismiss,.modal-head,.dialog-actions) {
+ --dialog-space:clamp(14px,3vw,24px);
+ --dialog-line:1px solid #e2e2e2;
+ border-radius:6px;
+ background:#fff;
+ color:#222;
+}
+:is(dialog,[role=dialog]) .dialog-heading,dialog.form-dialog .modal-head {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ background:#fff;
+ border-bottom:var(--dialog-line);
+ padding-block:12px;
+}
+:is(dialog,[role=dialog]) .dialog-heading > :first-child {min-width:0;overflow-wrap:anywhere}
+:is(dialog,[role=dialog]) .dialog-heading h2,dialog.form-dialog .modal-head h2 {
+ margin:0;font-size:1.125rem;line-height:1.4;font-weight:700;color:#191919;
+}
+:is(dialog,[role=dialog]) .dialog-heading > .event-coupon-switch {margin-inline-start:auto}
+:is(dialog,[role=dialog]) button.dialog-dismiss {
+ flex:0 0 36px;display:inline-grid;place-items:center;box-sizing:border-box;
+ margin:0;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;
+ border:1px solid #ddd;border-radius:5px;color:#333;background:white;
+ font:400 22px/1 system-ui;box-shadow:none;transition:border-color .16s,color .16s;
+}
+:is(dialog,[role=dialog]) button.dialog-dismiss:is(:hover,:focus-visible):enabled {
+ color:var(--brand-red);border-color:var(--brand-red);background:white;box-shadow:none;
+}
+dialog footer.dialog-actions {
+ display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;
+ background:white;border-top:var(--dialog-line);padding-block:12px;
+}
+dialog .dialog-actions .btn {min-height:40px;border-radius:5px;box-shadow:none}
+dialog .dialog-actions .btn.primary {color:#fff;background:var(--brand-red);border-color:var(--brand-red)}
+dialog .dialog-actions .btn.primary:enabled:hover {background:var(--brand-red-hover)}
+dialog.form-dialog {width:min(560px,calc(100vw - 24px));padding:0;border:0}
+.form-dialog > form {display:flex;flex-direction:column;max-height:90dvh;min-width:0}
+.form-dialog > form > :is(.modal-head,.modal-content,.modal-foot) {padding-inline:var(--dialog-space)}
+.form-dialog .modal-content {overflow:auto;min-height:0;padding-block:18px}
+.dialog-description {margin:0 0 18px;color:#555;line-height:1.6;font-size:.875rem;word-break:keep-all}
+.form-dialog [data-status] {color:var(--brand-red);margin:10px 0 0}
+.form-dialog [data-status]:empty {display:none}
+.promo-adjustment-products label {display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.promo-adjustment-products label+label {margin-top:18px;padding-top:18px;border-top:var(--dialog-line)}
+.promo-adjustment-products small {display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#555;font-size:.875rem}
+.promo-adjustment-products input {box-sizing:border-box;width:100%;min-width:0;text-align:right;font-size:1.125rem;font-variant-numeric:tabular-nums;color:#161616;background:white;border:1px solid #ccc;border-radius:5px;padding:10px 12px}
+.promo-adjustment-products input:focus {border-color:var(--brand-red)}
+dialog :is(.modal-content,.dialog-heading) .promotion-code-boxes>.promotion-code-box {background:white;border-color:#ddd;color:#222}
+dialog footer.dialog-actions > span:first-child {margin-inline-end:auto}
+.dialog-heading > b:first-child {font-size:1.125rem;color:#191919}
