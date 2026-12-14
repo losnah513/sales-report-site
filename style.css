@@ -5196,7 +5196,7 @@ dialog:is(.delivery-dialog,.subscription-add-dialog,.inventory-entry-dialog,.eve
 .sales-list .sale-row .customer-cell:has(.ledger-contact-button){position:relative;padding-inline-end:38px}
 .ledger-contact-button{position:absolute;z-index:2;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #d6e3f2;background:#f8fbff;color:#476785;cursor:pointer}
 .ledger-contact-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.ledger-contact-button:hover,.ledger-contact-button[aria-expanded="true"]{background:#edf4ff;color:#215caa}
+.ledger-contact-button:enabled:hover,.ledger-contact-button[aria-expanded="true"]{background:#edf4ff;color:#215caa}
 .ledger-contact-popover{position:fixed;inset:auto;margin:0;padding:8px 12px;border:1px solid #d6e3f2;border-radius:7px;background:#fff;color:#18304e;box-shadow:none;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;max-width:calc(100vw - 16px);overflow-wrap:anywhere}
 
 /* Ledger sale checks share the stock and recovery column. */
@@ -5381,7 +5381,14 @@ dialog:is(.delivery-dialog,.subscription-add-dialog,.inventory-entry-dialog,.eve
 #app:has(.ledger-pagehead) .ledger-all-switch[aria-checked=true] .ledger-all-track {
  background:var(--ledger-lg-red);
 }
-#app:has(.ledger-pagehead) .ledger-contact-button:is(:hover,[aria-expanded=true]) {
+#app:has(.ledger-pagehead) .sales-list .sale-row .ledger-contact-button:disabled {
+ border:1px dashed currentColor;
+ background:transparent;
+ color:#737780;
+ opacity:.5;
+ cursor:default;
+}
+#app:has(.ledger-pagehead) .ledger-contact-button:enabled:is(:hover,[aria-expanded=true]) {
  background:var(--ledger-lg-control);
  color:var(--ledger-lg-red);
 }
