@@ -9271,3 +9271,27 @@ dialog.form-dialog {width:min(560px,calc(100vw - 24px));padding:0;border:0}
 dialog :is(.modal-content,.dialog-heading) .promotion-code-boxes>.promotion-code-box {background:white;border-color:#ddd;color:#222}
 dialog footer.dialog-actions > span:first-child {margin-inline-end:auto}
 .dialog-heading > b:first-child {font-size:1.125rem;color:#191919}
+
+/* Keep fixed discounts and the check/detail controls out of the drag feedback. */
+#app .promo-cart-summary [data-discount-group="coupon"] .promo-discount-item:not([data-discount-fixed]) {
+ & .promo-discount-title {
+  text-decoration:underline 1px transparent;
+  text-underline-offset:2px;
+ }
+ @media (prefers-reduced-motion:no-preference) {
+  & :is(.promo-discount-title,.promo-discount-number) {
+   transition:color .16s ease,text-decoration-color .16s ease;
+  }
+ }
+ @media (any-hover:hover) {
+  &:hover:not(:has(.promo-discount-check:hover,.promo-detail-trigger:hover,.promo-detail-panel:hover)) :is(.promo-discount-title,.promo-discount-number) {
+   color:var(--brand-red);
+   text-decoration-color:currentColor;
+  }
+ }
+ &.is-dragging {opacity:1}
+ &:is(.is-dragging,:has([data-discount-handle]:focus-visible)) :is(.promo-discount-title,.promo-discount-number) {
+  color:var(--brand-red);
+  text-decoration-color:currentColor;
+ }
+}
