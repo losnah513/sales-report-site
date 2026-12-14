@@ -1685,7 +1685,8 @@ html,body{width:100%;min-width:0;max-width:100%}
 
 /* Four compact footer actions, with two-line registration labels. */
 .bottom-action-inner{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) repeat(2,minmax(0,1fr))}
-.bottom-action-inner>button{min-height:62px;padding:6px 10px;gap:8px;line-height:1.2}
+.bottom-action-bar{--action-row-height:62px}
+.bottom-action-inner>button{min-height:var(--action-row-height);padding:6px 10px;gap:8px;line-height:1.2}
 .bottom-action-inner .bottom-care-action{flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:2px;text-align:center}
 .bottom-action-inner .bottom-action-title{line-height:1.2}
 .bottom-action-inner .care-count{font-size:10px;white-space:nowrap;line-height:1.1}
@@ -6253,7 +6254,7 @@ dialog :is(.modal-head,.modal-content,.modal-foot),
  flex-flow:row wrap;
  gap:3px 6px;
 }
-#app .promo-cart-summary .is-employee .promo-order-badge {
+#app .product-promotions .promo-cart-summary .promo-discount-layout.is-employee .promo-order-badge {
  background:#111;
  color:#fff;
  border-radius:3px;
@@ -8525,7 +8526,7 @@ html[data-device-mode="pc"] #staff-editor .staff-access-table th:last-child { wi
 }
 
 #app>.desktop-quote-totals {
- background:#fff;padding:8px 16px;border-top:1px solid #e1e5ea;box-shadow:none;
+ background:#fff;border-top:1px solid #e1e5ea;box-shadow:none;
 }
 .desktop-quote-totals>.mobile-cart-bar-heading,
 .desktop-quote-totals>[data-quote-summary] {
@@ -8545,12 +8546,31 @@ html[data-device-mode="pc"] #staff-editor .staff-access-table th:last-child { wi
 @media (min-width:850px) {
  #app>.desktop-quote-totals:not([hidden]) {
   display:grid;grid-template-columns:1fr max-content minmax(0,min(46vw,620px)) max-content 1fr;
-  align-items:center;column-gap:20px;
+  align-items:center;column-gap:20px;grid-template-rows:var(--action-row-height);
  }
+ .desktop-quote-totals>[data-quote-summary] { min-width:0;max-height:100%;overflow:auto; }
+ .desktop-quote-totals .mobile-cart-subscription-amounts { padding-block:0; }
+ .desktop-quote-totals .mobile-cart-subscription-rates:has(tbody tr:nth-child(2)) :is(th,td) { padding-block:1px;line-height:1.2; }
+ .desktop-quote-totals .mobile-cart-subscription-rates:has(tbody tr:nth-child(2)) td { font-size:15px; }
+ .desktop-quote-totals .mobile-cart-subscription-rates thead { position:sticky;top:0;background:white; }
  .desktop-quote-totals>.mobile-cart-bar-heading { display:contents; }
  .desktop-quote-totals .mobile-cart-bar-heading>strong { grid-column:2;grid-row:1; }
  .desktop-quote-totals>[data-quote-summary] { grid-column:3;grid-row:1; }
  .desktop-quote-totals .mobile-cart-bar-actions { grid-column:4;grid-row:1; }
+}
+
+@media (min-width:1200px) {
+ #app>.desktop-quote-totals:has(.mobile-cart-amount-group + .mobile-cart-amount-group) {
+  grid-template-columns:1fr max-content minmax(0,min(62vw,1000px)) max-content 1fr;
+ }
+ .desktop-quote-totals>[data-quote-summary]:has(.mobile-cart-amount-group + .mobile-cart-amount-group) {
+  display:grid;grid-template-columns:1.2fr 1fr;gap:18px;width:100%;align-items:center;
+ }
+ .desktop-quote-totals .mobile-cart-amount-group + .mobile-cart-amount-group {
+  margin:0;padding:0 0 0 16px;border:0;border-left:1px solid #e5e5e7;
+  max-height:var(--action-row-height);overflow:auto;
+ }
+ .desktop-quote-totals .mobile-cart-amount-group:has(+section) dd { font-size:clamp(15px,1.2vw,19px); }
 }
 
 /* Monthly sales and reports use the same quiet surfaces and compact controls. */
