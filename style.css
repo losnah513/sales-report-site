@@ -8956,7 +8956,24 @@ html[data-device-mode="pc"] #staff-editor .staff-access-table th:last-child { wi
 .detail-sections .detail-phone-value .btn {
  width:32px;height:32px;min-width:32px;min-height:32px;padding:0;font-size:12px;white-space:nowrap;
 }
-.detail-sections .detail-phone:has([data-phone-editor]:not([hidden])) { grid-column:1/-1; }
+.detail-phone:has([data-phone-editor]:not([hidden])) .detail-phone-value { display:none; }
+.detail-phone [data-phone-editor] { container-type:inline-size; }
+.detail-phone .quick-phone-form { margin:0;padding:0; }
+.detail-phone .quick-phone-box {
+ display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;align-items:center;gap:4px;
+ width:min(100%,226px);box-sizing:border-box;padding:2px;border:1px solid #d6dae1;border-radius:5px;background:#fff;
+}
+.detail-phone .quick-phone-box:focus-within { border-color:var(--brand-red,#a50034); }
+.detail-sections .quick-phone-box input {
+ min-width:0;width:100%;padding:0 5px;height:26px;min-height:0;border:0;outline:none;
+ font-size:14px;font-variant-numeric:tabular-nums;background:transparent;
+}
+.detail-sections .quick-phone-box .btn { padding:0;height:26px;min-height:0;min-width:0;font-size:12px; }
+.detail-sections .quick-phone-box .btn:disabled { opacity:.4;cursor:default; }
+@container (max-width:202px) {
+ .detail-phone .quick-phone-box { grid-template-columns:1fr 1fr; }
+ .detail-phone .quick-phone-box input { grid-column:1/-1; }
+}
 .detail-sections .quick-delivery-form { align-items:end; }
 .detail-sections .quick-delivery-form label { flex:1 1 190px; }
 .sale-detail-dialog .sale-detail-actions {
