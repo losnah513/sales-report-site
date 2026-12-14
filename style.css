@@ -8950,6 +8950,13 @@ html[data-device-mode="pc"] #staff-editor .staff-access-table th:last-child { wi
 .detail-product-code .promotion-code-boxes { font-size:clamp(12px,1.6vw,15px);color:#30343b; }
 .detail-product-code .promotion-code-boxes>.promotion-code-box { padding:0;border:0;background:transparent; }
 .detail-code-status { margin-left:4px;color:var(--brand-red,#a50034);font-size:11px; }
+.detail-phone-value { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums; }
+.phone-blank i { display:inline-block;width:4ch; }
+.phone-blank i:first-child { width:3ch; }
+.detail-sections .detail-phone-value .btn {
+ width:32px;height:32px;min-width:32px;min-height:32px;padding:0;font-size:12px;white-space:nowrap;
+}
+.detail-sections .detail-phone:has([data-phone-editor]:not([hidden])) { grid-column:1/-1; }
 .detail-sections .quick-delivery-form { align-items:end; }
 .detail-sections .quick-delivery-form label { flex:1 1 190px; }
 .sale-detail-dialog .sale-detail-actions {
