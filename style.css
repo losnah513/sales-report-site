@@ -9362,3 +9362,32 @@ dialog footer.dialog-actions > span:first-child {margin-inline-end:auto}
   text-decoration-color:currentColor;
  }
 }
+
+/* The weekday row and every week share one horizontal scroll position. */
+#app.mobile-workspace .management-content #work-schedule .schedule-main {
+ width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;
+ touch-action:pan-x pan-y pinch-zoom;
+}
+#app.mobile-workspace #work-schedule .schedule-main > :is(.schedule-fixed-header,[data-schedule-body]) { min-width:490px; }
+#app .topbar .account [data-switch-account] {
+ position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0;
+ background:transparent;color:#50545a;border:1px solid transparent;border-radius:5px;cursor:pointer;
+}
+#app .topbar .account [data-switch-account]:is(:hover,:focus-visible) { color:var(--brand-red);border-color:currentColor; }
+#app [data-switch-account] span {
+ position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:20;
+ background:#171717;color:white;white-space:nowrap;font-size:12px;border-radius:4px;padding:5px 8px;
+ pointer-events:none;visibility:hidden;
+}
+#app [data-switch-account]:is(:hover,:focus-visible) span { visibility:visible; }
+dialog.account-switch-dialog { width:min(320px,92vw);padding:18px;border:1px solid #ddd;border-radius:8px;background:white; }
+.account-switch-dialog :is(header,footer) { display:flex;align-items:center;gap:8px;justify-content:space-between; }
+.account-switch-dialog h2 { margin:0;font-size:18px; }
+.account-switch-dialog header .btn { padding:0;width:30px;height:30px;min-height:0;font-size:20px; }
+.account-switch-dialog p { font-size:13px;margin:12px 0;color:#555; }
+.account-switch-dialog p[role=alert] { color:var(--brand-red); }
+.account-switch-dialog label { display:grid;gap:6px;font-size:13px; }
+.account-switch-dialog input { width:100%;font-size:16px; }
+.account-switch-dialog footer { margin-top:16px;justify-content:flex-end; }
+
+.account-switch-dialog small { display:block;margin-top:8px;color:#626670;font-size:12px;line-height:1.5; }
